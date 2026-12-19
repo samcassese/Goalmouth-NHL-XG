@@ -1,8 +1,6 @@
 # Goalmouth: NHL Goal Probability
 
-Predicting the chance that an NHL shot becomes a goal, and mapping where teams create and allow the most danger.
-
-**Status:** In progress. Data loading and exploration are done. Modeling is next.
+Predicting the chance that an NHL shot becomes a goal, and mapping where teams are most dangerous.
 
 ## Questions
 
@@ -11,9 +9,9 @@ Predicting the chance that an NHL shot becomes a goal, and mapping where teams c
 
 ## Data
 
-Shot data comes from [MoneyPuck](https://moneypuck.com/data.htm). It includes goals, shots on goal, and missed shots, but not blocked shots.
+Shot data comes from [MoneyPuck](https://moneypuck.com/data.htm). It includes goals, shots on goal, and missed shots.
 
-This project uses regular season shots only and leaves out shots on an empty net. The reasons for these and other choices are in [decisions.md](decisions.md).
+This project uses regular season shots only and filters out shots on an empty net. The reasons for these and other choices are in [decisions.md](decisions.md).
 
 | Seasons | Used for |
 |---|---|
@@ -26,7 +24,7 @@ This project uses regular season shots only and leaves out shots on an empty net
 From 111,255 shots in the 2024-25 regular season:
 
 - 6.7% of shots were goals.
-- The goal rate drops from 28% within 5 feet of the net to under 2% beyond 50 feet.
+- The goal rate drops from 28% within 5 feet of the net to less than 2% beyond 50 feet.
 - Deflections had the highest goal rate of any shot type (9.9%), and wraparounds had the lowest (4.6%).
 
 ## How to run it
@@ -37,7 +35,7 @@ From 111,255 shots in the 2024-25 regular season:
    pip install pandas matplotlib seaborn
    ```
 
-2. Download the [2024-25 shot data](https://peter-tanner.com/moneypuck/downloads/shots_2024.zip), unzip it, and put `shots_2024.csv` in a folder named `data/`. The data is not stored in this repo.
+2. Download the [2024-25 shot data](https://peter-tanner.com/moneypuck/downloads/shots_2024.zip), unzip it, and put `shots_2024.csv` in a folder named `data/`.
 
 3. Run the exploration and the tests:
 

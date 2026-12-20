@@ -2,9 +2,10 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 
-from shots import load_shots
+from shots import load_shots, flip_shots
 
 shots = load_shots("data/shots_2024.csv")
+shots = flip_shots(shots)
 
 ### Basic Shot Statistics
 print("Number of shots:", len(shots))
@@ -28,8 +29,8 @@ print(shots.groupby('distance_bin')['shotID'].count())
 plt.figure(figsize=(10, 6))
 sns.scatterplot(
     data=shots[shots['goal'] == 1],
-    x="arenaAdjustedXCord",
-    y="arenaAdjustedYCord",
+    x="x",
+    y="y",
     alpha=0.3, # Set transparency for better visibility of overlapping points
     s=10 # Set the size of the points
 )

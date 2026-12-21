@@ -11,13 +11,14 @@ def test_load_shots() -> None:
     assert 0 < goal_rate < 1
     assert not ((shots['xCord'] == 0) & (shots['yCord'] == 0)).any()
 
+
 def test_flip_shots() -> None:
     shots = pd.DataFrame({
-    'game_id': [1, 1, 1, 1, 1, 1],
-    'period': [1, 1, 1, 1, 1, 1],
-    'isHomeTeam': [1, 1, 1, 0, 0, 0],
-    'arenaAdjustedXCord': [80, 60, -70, -80, -60, 70],
-    'arenaAdjustedYCord': [10, -20, 0, 10, -20, 0]
+        'game_id': [1, 1, 1, 1, 1, 1],
+        'period': [1, 1, 1, 1, 1, 1],
+        'isHomeTeam': [1, 1, 1, 0, 0, 0],
+        'arenaAdjustedXCord': [80, 60, -70, -80, -60, 70],
+        'arenaAdjustedYCord': [10, -20, 0, 10, -20, 0]
     })
     flipped = flip_shots(shots)
     assert list(flipped['x']) == [80, 60, -70, 80, 60, -70]

@@ -9,7 +9,7 @@ Predicting the chance that an NHL shot becomes a goal, and mapping where teams a
 
 ## Data
 
-Shot data comes from [MoneyPuck](https://moneypuck.com/data.htm). It includes goals, shots on goal, and missed shots.
+Shot data comes from [MoneyPuck](https://moneypuck.com/data.htm). It includes goals, shots on goal, and missed shots, but not blocked shots.
 
 This project uses regular season shots only and filters out shots on an empty net. The reasons for these and other choices are in [decisions.md](decisions.md).
 
@@ -21,11 +21,12 @@ This project uses regular season shots only and filters out shots on an empty ne
 
 ## Findings so far
 
-From 111,255 shots in the 2024-25 regular season:
+From 111,177 shots in the 2024-25 regular season:
 
-- 6.7% of shots were goals.
+- 6.6% of shots were goals.
 - The goal rate drops from 28% within 5 feet of the net to less than 2% beyond 50 feet.
-- Deflections had the highest goal rate of any shot type (9.9%), and wraparounds had the lowest (4.6%).
+- Deflections had the highest goal rate of any shot type (9.8%), and wraparounds had the lowest (4.6%).
+- About 2.1% of shots came from behind center ice, and only 0.6% of those went in.
 
 ## How to run it
 
@@ -48,14 +49,13 @@ From 111,255 shots in the 2024-25 regular season:
 
 | File | What it does |
 |---|---|
-| `shots.py` | Loads and filters the shot data |
+| `shots.py` | Loads and filters the shot data, as well as flipping shots and calculating distance |
 | `explore.py` | Prints goal rates by shot type and distance, and plots goal locations |
 | `test_shots.py` | Checks that the data was filtered correctly |
 | `decisions.md` | Records the main project choices and the reasons for them |
 
 ## Next steps
 
-- Flip the coordinates so every shot attacks the same net
 - Build a k-nearest neighbors model based on shot location
 - Compare it with logistic regression, decision tree, random forest, and boosting models
 - Check whether the predicted probabilities match real goal rates
